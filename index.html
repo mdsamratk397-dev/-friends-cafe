@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Friends Cafe</title>
+<style>
+:root{--gold:#d8b15b;--bg:#101010;--panel:#1c1c1c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}header{text-align:center;padding:30px 15px;background:#211b10;border-bottom:2px solid var(--gold)}h1{margin:0;color:var(--gold);font-size:34px}header p{color:#ddd}main{max-width:850px;margin:auto;padding:18px}.heading{color:var(--gold);border-bottom:1px solid #66512c;padding-bottom:9px}.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.item,.order{background:var(--panel);border:1px solid #554526;border-radius:12px;padding:14px}.item h3{margin:0 0 8px}.price,.total{color:var(--gold);font-weight:bold}.item button,.send{margin-top:10px;width:100%;padding:10px;border:0;border-radius:8px;background:var(--gold);font-weight:bold}.order{margin-top:22px}.field{margin:12px 0}.field label{display:block;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border-radius:8px;background:#111;color:white;border:1px solid #666}.total{font-size:22px}.send{font-size:16px;cursor:pointer}small{color:#bbb}footer{text-align:center;padding:25px;color:#aaa}
+</style></head><body>
+<header><h1>Friends Cafe</h1><p>স্বাদে ও আড্ডায় আপনার প্রিয় ঠিকানা ☕</p></header>
+<main><h2 class="heading">আমাদের মেনু</h2><div class="menu" id="menu"></div>
+<section class="order"><h2 class="heading">আপনার অর্ডার</h2><div id="cart">এখনো কোনো আইটেম যোগ করা হয়নি।</div>
+<div class="total">মোট: ৳<span id="total">0</span></div>
+<div class="field"><label>আপনার নাম</label><input id="name" placeholder="নাম লিখুন"></div>
+<div class="field"><label>মোবাইল নম্বর</label><input id="phone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+<div class="field"><label>অর্ডারের ধরন</label><select id="type"><option>দোকানে বসে খাব</option><option>Takeaway</option></select></div>
+<div class="field"><label>পেমেন্ট</label><select id="payment"><option>Cash</option><option>bKash</option><option>Nagad</option></select></div>
+<div class="field"><label>ক্যাফের WhatsApp Business নম্বর (880 দিয়ে শুরু)</label><input id="wa" inputmode="numeric" placeholder="8801XXXXXXXXX"></div>
+<button class="send" onclick="sendOrder()">WhatsApp-এ অর্ডার পাঠান</button>
+<p><small>WhatsApp-এ মেসেজ তৈরি হবে; পাঠাতে WhatsApp-এ গিয়ে Send চাপতে হবে। অনলাইন পেমেন্ট এখনো যুক্ত নয়।</small></p>
+</section></main><footer>© Friends Cafe</footer>
+<script>
+const products=[["মালাই চা",30],["কফি",30],["দুধ চা",20],["পোড়া রুটি",30],["দুধ ভ্যানিলা",60],["মাঠা",120],["মাঠা চিড়া",60],["ঘোল",100],["ঘোল চিড়া",80],["ফুচকা প্লেট",50]];
+const cart={};const menu=document.getElementById('menu');
+products.forEach(([name,price],i)=>{const el=document.createElement('article');el.className='item';el.innerHTML='<h3>'+name+'</h3><div class="price">৳'+price+'</div><button type="button">কার্টে যোগ করুন</button>';el.querySelector('button').onclick=()=>{cart[i]=(cart[i]||0)+1;render()};menu.appendChild(el)});
+function render(){const entries=Object.entries(cart).filter(([,q])=>q>0);document.getElementById('cart').innerHTML=entries.length?entries.map(([i,q])=>products[i][0]+' × '+q+' <span class="price">৳'+products[i][1]*q+'</span>').join('<br>'):'এখনো কোনো আইটেম যোগ করা হয়নি।';document.getElementById('total').textContent=entries.reduce((s,[i,q])=>s+products[i][1]*q,0)}
+function sendOrder(){const entries=Object.entries(cart).filter(([,q])=>q>0);const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),wa=document.getElementById('wa').value.replace(/\D/g,'');if(!entries.length)return alert('আগে মেনু থেকে খাবার যোগ করুন।');if(!name||!phone)return alert('নাম ও মোবাইল নম্বর লিখুন।');if(!/^8801\d{9}$/.test(wa))return alert('সঠিক WhatsApp নম্বর লিখুন, 880 দিয়ে শুরু হবে।');const lines=entries.map(([i,q])=>products[i][0]+' × '+q+' = ৳'+products[i][1]*q);const msg='Friends Cafe অর্ডার\nনাম: '+name+'\nফোন: '+phone+'\nধরন: '+document.getElementById('type').value+'\nPayment: '+document.getElementById('payment').value+'\n'+lines.join('\n')+'\nমোট: ৳'+document.getElementById('total').textContent;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank')}
+</script></body></html>
